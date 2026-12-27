@@ -56,14 +56,28 @@
     .emote-sticker-btn {
       position: relative;
       display: inline-flex;
+      flex-direction: column;
       align-items: center;
-      gap: 4px;
-      padding: 3px 7px 3px 3px;
-      border-radius: 9999px;
+      justify-content: center;
+      gap: 1px;
+      padding: 3px 2px;
+      min-width: 0;
+      border-radius: 12px;
       border: 1.5px solid rgba(255,255,255,0.28);
       background: linear-gradient(145deg, rgba(30,27,75,0.92), rgba(15,23,42,0.88));
       box-shadow: 0 3px 10px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.18);
       transition: transform 0.14s cubic-bezier(0.2, 1.4, 0.4, 1), border-color 0.15s ease, box-shadow 0.15s ease;
+      font-size: 9px !important;
+      line-height: 1.05;
+    }
+    @media (min-width: 640px) {
+      .emote-sticker-btn {
+        flex-direction: row;
+        gap: 4px;
+        padding: 3px 7px 3px 3px;
+        border-radius: 9999px;
+        font-size: 10px !important;
+      }
     }
     .emote-sticker-btn:hover {
       transform: translateY(-2px) scale(1.06);
@@ -240,11 +254,14 @@
           <button id="btn-mute" type="button" title="Toggle sound" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-purple-300/25 text-white text-xs font-semibold transition active:scale-95">
             🔊
           </button>
+          <button id="btn-toggle-top" type="button" title="Show/Hide top menu & emotes" class="px-2 py-1 rounded-xl bg-white/10 hover:bg-white/20 border border-purple-300/25 text-purple-100 text-[10px] font-bold transition active:scale-95 whitespace-nowrap">
+            Menu ▲
+          </button>
         </div>
       </div>
 
       <!-- Left-aligned clear nav order: Mint -> My Collection -> Accessories + Emote Taunts -->
-      <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-white/10">
+      <div id="header-nav-wrap" class="flex flex-wrap items-center justify-between gap-1.5 pt-1.5 border-t border-white/10">
         <div class="flex flex-wrap items-center gap-1.5">
           <button id="btn-open-mint" type="button" class="px-3 py-1 rounded-xl bg-gradient-to-r from-fuchsia-500 to-pink-500 hover:from-fuchsia-600 hover:to-pink-600 text-white text-[11px] font-extrabold shadow-sm transition active:scale-95 whitespace-nowrap">
             ✨ Mint <span id="mint-count-badge" class="ml-0.5 px-1.5 py-0.5 rounded-full bg-black/25 text-[10px]">0</span>
@@ -348,27 +365,6 @@
     <div id="arena-container"></div>
     <div id="popups-layer" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
 
-    <!-- 5 INTERACTIVE HILARIOUS BATTLE ANTIC BUTTONS (ACTIVE DURING BATTLE) -->
-    <div id="power-tap-wrap" class="hidden absolute bottom-3 inset-x-0 flex flex-col items-center gap-1.5 z-30 pointer-events-none px-2">
-      <div class="pointer-events-auto grid grid-cols-5 gap-1 w-full max-w-md px-1.5 py-1.5 rounded-2xl bg-indigo-950/88 backdrop-blur-md border border-pink-400/40 shadow-2xl">
-        <button data-antic="run" type="button" class="antic-btn flex flex-col items-center justify-center px-1 py-1.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/45 border border-sky-400/50 text-sky-100 text-[9px] sm:text-[10px] font-extrabold leading-tight transition active:scale-90" title="Panic sprint away to edge of ring">
-          <span class="text-sm leading-none mb-0.5">🏃</span><span>Run</span><span class="antic-left text-[8px] font-mono opacity-80">2/2</span>
-        </button>
-        <button data-antic="fart" type="button" class="antic-btn flex flex-col items-center justify-center px-1 py-1.5 rounded-xl bg-lime-500/25 hover:bg-lime-500/45 border border-lime-400/50 text-lime-100 text-[9px] sm:text-[10px] font-extrabold leading-tight transition active:scale-90" title="Drop thick green smoke cloud to blind opponent">
-          <span class="text-sm leading-none mb-0.5">💨</span><span>Fart</span><span class="antic-left text-[8px] font-mono opacity-80">2/2</span>
-        </button>
-        <button data-antic="fakeko" type="button" class="antic-btn flex flex-col items-center justify-center px-1 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/45 border border-rose-400/50 text-rose-100 text-[9px] sm:text-[10px] font-extrabold leading-tight transition active:scale-90" title="Play dead then jump back up laughing">
-          <span class="text-sm leading-none mb-0.5">🤪</span><span>Fake KO</span><span class="antic-left text-[8px] font-mono opacity-80">2/2</span>
-        </button>
-        <button data-antic="dance" type="button" class="antic-btn flex flex-col items-center justify-center px-1 py-1.5 rounded-xl bg-fuchsia-500/25 hover:bg-fuchsia-500/45 border border-fuchsia-400/50 text-fuchsia-100 text-[9px] sm:text-[10px] font-extrabold leading-tight transition active:scale-90" title="Goofy belly wiggle groove">
-          <span class="text-sm leading-none mb-0.5">🪩</span><span>Dance</span><span class="antic-left text-[8px] font-mono opacity-80">2/2</span>
-        </button>
-        <button data-antic="rocket" type="button" class="antic-btn flex flex-col items-center justify-center px-1 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/45 border border-amber-400/50 text-amber-100 text-[9px] sm:text-[10px] font-extrabold leading-tight transition active:scale-90" title="Launch sky-high then belly-slam">
-          <span class="text-sm leading-none mb-0.5">🚀</span><span>Rocket</span><span class="antic-left text-[8px] font-mono opacity-80">2/2</span>
-        </button>
-      </div>
-    </div>
-
     <!-- FIRST-TIME MICRO HINT -->
     <div id="arena-hint" class="absolute bottom-3 inset-x-0 flex justify-center pointer-events-none z-20 transition-opacity duration-300">
       <div class="px-3 py-1 rounded-full bg-black/45 backdrop-blur-sm border border-white/15 text-[11px] font-medium text-purple-100/90 shadow-sm">
@@ -405,6 +401,27 @@
   <!-- BOTTOM CONTROL DOCK -->
   <footer class="z-30 px-3 pb-3 pt-1 w-full max-w-6xl mx-auto">
     <div class="glass-panel rounded-2xl p-2.5 sm:p-3 flex flex-col gap-2">
+    <!-- 5 INTERACTIVE HILARIOUS BATTLE ANTIC BUTTONS (ACTIVE DURING BATTLE) -->
+    <div id="power-tap-wrap" class="hidden w-full flex flex-col items-center gap-1 pb-1.5 border-b border-white/10">
+      <div class="grid grid-cols-5 gap-1 w-full px-0.5 py-0.5">
+        <button data-antic="run" type="button" class="antic-btn flex flex-col items-center justify-center px-1 py-1.5 rounded-xl bg-sky-500/25 hover:bg-sky-500/45 border border-sky-400/50 text-sky-100 text-[9px] sm:text-[10px] font-extrabold leading-tight transition active:scale-90" title="Panic sprint away to edge of ring">
+          <span class="text-sm leading-none mb-0.5">🏃</span><span>Run</span><span class="antic-left text-[8px] font-mono opacity-80">2/2</span>
+        </button>
+        <button data-antic="fart" type="button" class="antic-btn flex flex-col items-center justify-center px-1 py-1.5 rounded-xl bg-lime-500/25 hover:bg-lime-500/45 border border-lime-400/50 text-lime-100 text-[9px] sm:text-[10px] font-extrabold leading-tight transition active:scale-90" title="Drop thick green smoke cloud to blind opponent">
+          <span class="text-sm leading-none mb-0.5">💨</span><span>Fart</span><span class="antic-left text-[8px] font-mono opacity-80">2/2</span>
+        </button>
+        <button data-antic="fakeko" type="button" class="antic-btn flex flex-col items-center justify-center px-1 py-1.5 rounded-xl bg-rose-500/25 hover:bg-rose-500/45 border border-rose-400/50 text-rose-100 text-[9px] sm:text-[10px] font-extrabold leading-tight transition active:scale-90" title="Play dead then jump back up laughing">
+          <span class="text-sm leading-none mb-0.5">🤪</span><span>Fake KO</span><span class="antic-left text-[8px] font-mono opacity-80">2/2</span>
+        </button>
+        <button data-antic="dance" type="button" class="antic-btn flex flex-col items-center justify-center px-1 py-1.5 rounded-xl bg-fuchsia-500/25 hover:bg-fuchsia-500/45 border border-fuchsia-400/50 text-fuchsia-100 text-[9px] sm:text-[10px] font-extrabold leading-tight transition active:scale-90" title="Goofy belly wiggle groove">
+          <span class="text-sm leading-none mb-0.5">🪩</span><span>Dance</span><span class="antic-left text-[8px] font-mono opacity-80">2/2</span>
+        </button>
+        <button data-antic="rocket" type="button" class="antic-btn flex flex-col items-center justify-center px-1 py-1.5 rounded-xl bg-amber-500/25 hover:bg-amber-500/45 border border-amber-400/50 text-amber-100 text-[9px] sm:text-[10px] font-extrabold leading-tight transition active:scale-90" title="Launch sky-high then belly-slam">
+          <span class="text-sm leading-none mb-0.5">🚀</span><span>Rocket</span><span class="antic-left text-[8px] font-mono opacity-80">2/2</span>
+        </button>
+      </div>
+    </div>
+
       <!-- Row 0: Free-to-Play Info Bar (Zero Wagering) -->
       <div id="footer-mode-row" class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-white/10">
         <div class="flex flex-wrap items-center gap-2">
@@ -2657,6 +2674,7 @@
       document.getElementById('result-card').classList.remove('hidden');
 
       document.getElementById('power-tap-wrap').classList.add('hidden');
+      if (window.innerWidth < 640) setTopCollapsed(false);
       document.getElementById('btn-fight').disabled = false;
       document.getElementById('share-feedback').classList.add('hidden');
       setDockCollapsed(false);
@@ -3030,6 +3048,7 @@
       if (typeof resetAnticLimits === 'function') resetAnticLimits();
       document.getElementById('power-tap-wrap').classList.remove('hidden');
       setDockCollapsed(true);
+      if (window.innerWidth < 640) setTopCollapsed(true);
       startBattleMusic();
     }
 
@@ -3041,7 +3060,12 @@
       pickRandomOpponent(true);
       startBattle();
     });
+    document.getElementById('btn-toggle-top').addEventListener('click', () => {
+      const nav = document.getElementById('header-nav-wrap');
+      setTopCollapsed(!nav.classList.contains('hidden'));
+    });
     document.getElementById('btn-reset').addEventListener('click', () => {
+      setTopCollapsed(false);
       stopBattleMusic();
       document.getElementById('result-card').classList.add('hidden');
       document.getElementById('btn-fight').disabled = false;
@@ -3091,6 +3115,8 @@
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      const aspect = w / Math.max(1, h);
+      state.orbitDist = aspect < 0.85 ? 11.8 : 8.6;
     }
     window.addEventListener('resize', handleResize);
 
@@ -3272,6 +3298,14 @@
     // =========================================================
     // 10. UX POLISH: AUTO-FOCUS ARENA, HINT & SHARE CARD PNG
     // =========================================================
+    function setTopCollapsed(collapsed) {
+      const nav = document.getElementById('header-nav-wrap');
+      const btn = document.getElementById('btn-toggle-top');
+      if (nav) nav.classList.toggle('hidden', collapsed);
+      if (btn) btn.textContent = collapsed ? 'Menu ▼' : 'Menu ▲';
+      setTimeout(handleResize, 25);
+    }
+
     function setDockCollapsed(collapsed) {
       state.rosterCollapsed = collapsed;
       const modeRow = document.getElementById('footer-mode-row');
